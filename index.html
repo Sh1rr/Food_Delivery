@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="Меню грузинской кухни. Выбирайте блюда, добавляйте их в корзину и оформляйте демонстрационный заказ.">
+  <title>Грузинская кухня — меню и доставка</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к содержимому</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="home-mark" href="#home" aria-label="На главную"><span aria-hidden="true">✷</span></a>
+      <nav class="site-nav" aria-label="Разделы сайта">
+        <a href="#menu" data-nav="menu">Меню</a>
+        <a href="#favorites" data-nav="favorites">Избранное</a>
+        <a href="#orders" data-nav="orders">Мои заказы</a>
+      </nav>
+      <a class="button button-dark cart-link" href="#cart" data-nav="cart" id="cart-link">Корзина
+        <span class="cart-count" id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="content" class="wrap main" tabindex="-1">
+    <noscript><p class="notice">Включите JavaScript, чтобы пользоваться меню и корзиной.</p></noscript>
+    <div id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title" tabindex="-1">Грузинская<br class="hero-break"> кухня <em>с доставкой.</em></h1>
+          <p>От пряного харчо до хачапури из печи. Соберите обед, который хочется разделить.</p>
+          <a class="button button-accent" href="#menu">Открыть меню <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="hero-image">
+          <img src="./assets/kharcho.webp" alt="Харчо с кинзой в керамической тарелке" fetchpriority="high" width="760" height="504">
+          <figcaption><span>Харчо</span><strong>360 ₽</strong></figcaption>
+        </figure>
+      </section>
+
+      <section id="menu" class="catalog" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <h2 id="catalog-title" tabindex="-1">Меню</h2>
+          <p id="menu-count" class="secondary" role="status"></p>
+        </div>
+        <div class="catalog-tools">
+          <div class="filters" id="filters" role="group" aria-label="Категории блюд"></div>
+          <div class="catalog-fields">
+            <label class="search-field">
+              <span class="sr-only">Поиск блюда</span>
+              <input id="menu-search" type="search" placeholder="Поиск блюда" autocomplete="off">
+            </label>
+            <label>
+              <span class="sr-only">Сортировка</span>
+              <select id="sort">
+                <option value="menu">По меню</option>
+                <option value="asc">Сначала дешевле</option>
+                <option value="desc">Сначала дороже</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="menu-results" aria-busy="true"><p class="notice" role="status">Загружаем меню…</p></div>
+      </section>
+    </div>
+    <section id="subpage" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Демонстрационный сервис доставки</p>
+      <a href="#about">О сервисе</a>
+    </div>
+  </footer>
+
+  <dialog id="dish-dialog" aria-labelledby="dish-dialog-title"></dialog>
+  <p id="toast" class="toast" role="status" aria-live="polite"></p>
+</body>
+</html>

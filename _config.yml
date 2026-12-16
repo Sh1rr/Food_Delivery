@@ -1,0 +1,4 @@
+exclude:
+  - server
+  - deploy
+  - compose.yaml
